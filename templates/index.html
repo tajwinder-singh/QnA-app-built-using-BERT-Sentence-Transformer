@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QnA Search</title>
+    <style>
+        body {
+            background-color: #0E1117;
+            color: white;
+            font-family: Arial;
+            padding: 20px;
+        }
+        input[type=text] {
+            width: 350px;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            padding: 10px 20px;
+            background: dodgerblue;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+        .result-box {
+            background: #1A1D25;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ask a Question</h1>
+
+    <form method="POST">
+        <input type="text" name="user_query" placeholder="Enter your query..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+        <h2>Top 3 Results</h2>
+
+        {% for r in results %}
+        <div class="result-box">
+            <h3>{{ r.question }}</h3>
+            <p>{{ r.answer }}</p>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+</body>
+</html>
